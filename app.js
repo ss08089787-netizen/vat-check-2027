@@ -321,7 +321,10 @@
     } else if (c.zone === 'normal') {
       var over = revenue - EXEMPT_LIMIT;
       var gapTop = SIMPLE_LIMIT - revenue;
-      if (over < 1000000) {
+      if (over === 0) {
+        hintTone = 'warn';
+        hintText = '정확히 4,800만 원이에요. 1원이라도 적으면 0원이지만, 4,800만 원부터는 납부 대상이에요 (' + won(c.netCalc) + ').';
+      } else if (over < 1000000) {
         hintTone = 'warn';
         hintText = '4,800만 원을 ' + won(over) + ' 넘겼어요. 4,800만 원 미만이면 0원이지만, 지금은 ' + won(c.netCalc) + '을 내요.';
       } else if (gapTop <= 5000000) {
@@ -331,7 +334,9 @@
     } else {
       var overTop = revenue - SIMPLE_LIMIT;
       hintTone = 'warn';
-      if (overTop < 1000000) {
+      if (overTop === 0) {
+        hintText = '정확히 1억 400만 원이에요. 이 금액 이상이면 ' + nextYear + '년 7월 1일부터 일반과세자로 전환돼요 (' + year + '년 귀속 신고는 간이과세).';
+      } else if (overTop < 1000000) {
         hintText = '1억 400만 원을 ' + won(overTop) + ' 넘겼어요. ' + nextYear + '년 7월 1일부터 일반과세자로 전환돼요 (' + year + '년 귀속 신고는 간이과세).';
       } else {
         hintText = nextYear + '년 7월 1일부터 일반과세자로 전환돼요. 일반과세는 공급가액 × 10% − 매입세액으로 계산해요.';
