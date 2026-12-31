@@ -222,7 +222,7 @@
     els.verdictBadge.textContent = '입력 대기';
     els.verdictBadge.className = 'badge badge-idle';
     els.payable.textContent = '—';
-    els.payable.className = 'result-amount';
+    els.payable.className = 'result-amount is-idle';
     els.resultSub.textContent = '연 매출(공급대가)을 입력하면 바로 계산돼요.';
     els.meter.hidden = true;
     ['bRevenue', 'bGross', 'bPurchase', 'bCard', 'bCalc', 'bEff', 'bPayable', 'bExempt']
