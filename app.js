@@ -350,7 +350,7 @@
     if (!lastCalc) return null;
     var c = lastCalc;
     var verdict = c.zone === 'exempt' ? '납부면제 구간 (납부의무 면제)'
-      : (c.zone === 'normal' ? '일반 간이과세' : '일반과세 전환 주의 (다음 해 7월 1일 전환)');
+      : (c.zone === 'normal' ? '일반 간이과세' : '일반과세 전환 주의 (' + (c.year + 1) + '년 7월 1일 전환)');
     var lines = [
       '[2027 간이과세자 부가세 10초 계산기]',
       c.year + '년 귀속 · ' + c.ind.name + ' (부가가치율 ' + Math.round(c.rate * 100) + '%)',
