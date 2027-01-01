@@ -40,6 +40,74 @@
   };
   var CHECK_KEYS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
 
+  /* ---------- 클릭 경로 구분(개인정보 수집 0 · 서버 전송 없음) ----------
+     유입 링크에 ?ref=thread_0103 같은 값을 붙이면 CTA(크몽) 링크에
+     utm_source / utm_medium / utm_campaign / utm_content 가 붙는다.
+     값은 이 브라우저의 sessionStorage에만 임시로 남기고 어디로도 보내지 않는다. */
+  var ATTR_KEY = 'vat10-attr-v1';
+  var ATTR_CAMPAIGN = 'vat_check_2027';
+  var REF_MAP = {
+    thread_0103: { source: 'threads', medium: 'thread_0103' },
+    threads:     { source: 'threads', medium: 'organic' },
+    threads_bio: { source: 'threads', medium: 'bio' },
+    kin:         { source: 'naver_kin', medium: 'answer' },
+    kin_0103:    { source: 'naver_kin', medium: 'answer_0103' }
+  };
+
+  function cleanParam(v, max) {
+    if (!v) return '';
+    v = String(v).trim().toLowerCase().replace(/[^a-z0-9_\-]/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '');
+    return v.slice(0, max || 40);
+  }
+
+  function readAttrFromUrl() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { q = null; }
+    if (!q) return null;
+    var ref = cleanParam(q.get('ref'), 40);
+    var us = cleanParam(q.get('utm_source'), 40);
+    var um = cleanParam(q.get('utm_medium'), 40);
+    var uc = cleanParam(q.get('utm_campaign'), 40);
+    if (!ref && !us && !um && !uc) return null;
+    var mapped = ref && REF_MAP[ref] ? REF_MAP[ref] : null;
+    return {
+      ref: ref,
+      source: us || (mapped ? mapped.source : (ref || 'direct')),
+      medium: um || (mapped ? mapped.medium : (ref ? 'referral' : 'organic')),
+      campaign: uc || ATTR_CAMPAIGN
+    };
+  }
+
+  function loadAttr() {
+    var fresh = readAttrFromUrl();
+    if (fresh) {
+      try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(fresh)); } catch (e) { /* noop */ }
+      return fresh;
+    }
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(ATTR_KEY) || 'null');
+      if (saved && (saved.ref || saved.source)) return saved;
+    } catch (e) { /* noop */ }
+    return { ref: '', source: 'direct', medium: 'organic', campaign: ATTR_CAMPAIGN };
+  }
+
+  function applyCtaAttribution() {
+    var attr = loadAttr();
+    $$('a[data-cta]').forEach(function (a) {
+      var id = cleanParam(a.getAttribute('data-cta'), 20);
+      var place = cleanParam(a.getAttribute('data-cta-place'), 20) || 'cta';
+      if (!id) return;
+      a.href = 'https://kmong.com/gig/' + id +
+        '?utm_source=' + encodeURIComponent(attr.source) +
+        '&utm_medium=' + encodeURIComponent(attr.medium) +
+        '&utm_campaign=' + encodeURIComponent(attr.campaign) +
+        '&utm_content=' + encodeURIComponent(id + '_' + place);
+      a.setAttribute('data-cta-ref', attr.ref || 'direct');
+    });
+    document.documentElement.setAttribute('data-cta-ref', attr.ref || 'direct');
+    document.documentElement.setAttribute('data-cta-source', attr.source);
+  }
+
   /* ---------- formatting ---------- */
   function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
   function won(n) { return fmt(n) + '원'; }
@@ -176,7 +244,8 @@
     bPayable: $('#bPayable'),
     boundaryHint: $('#boundaryHint'),
     copyBtn: $('#copyBtn'),
-    copyMsg: $('#copyMsg')
+    copyMsg: $('#copyMsg'),
+    resultCta: $('#resultCta')
   };
 
   var lastCalc = null;
@@ -232,6 +301,7 @@
     els.bCardLabel.textContent = '카드 발행세액공제 (1%)';
     els.bExemptRow.hidden = true;
     els.boundaryHint.hidden = true;
+    if (els.resultCta) els.resultCta.hidden = true;
     lastCalc = null;
   }
 
@@ -343,6 +413,7 @@
       }
     }
     setHint(hintTone, hintText);
+    if (els.resultCta) els.resultCta.hidden = false;
   }
 
   /* ---------- copy result ---------- */
@@ -610,6 +681,7 @@
   function init() {
     initTheme();
     initTabs();
+    applyCtaAttribution();
 
     setupAmount(els.revenue);
     setupAmount(els.purchase);

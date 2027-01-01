@@ -378,6 +378,24 @@ select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4p
 .result-amount.is-warn { color: var(--warn); }
 .result-sub { margin: 0 0 14px; font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
 
+/* 결과 직후 첫 화면용 컴팩트 CTA */
+.result-cta {
+  margin: 0 0 12px; padding: 11px 12px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface-2);
+}
+.result-cta-label {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--text-2); line-height: 1.45;
+}
+.rc-badge {
+  display: inline-block; padding: 1px 7px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .02em; line-height: 1.5;
+  color: var(--muted); background: var(--surface); border: 1px solid var(--border);
+}
+.result-cta-links { display: grid; gap: 7px; }
+.result-cta .rc-btn { min-height: 42px; padding: 9px 12px; border-radius: 11px; font-size: 13px; line-height: 1.35; }
+
 /* meter */
 .meter { margin: 4px 0 16px; }
 .meter-track {
@@ -575,6 +593,34 @@ html[data-theme="dark"] .btn-primary { color: #07101f; }
 .cta-points li::marker { color: var(--primary); }
 .cta-card .btn { margin-top: auto; }
 .cta-note { margin: 10px 2px 0; font-size: 11.5px; color: var(--muted); }
+
+/* ---------- 자매 계산기 상호 링크 ---------- */
+.crosslink-grid {
+  display: grid; gap: 12px; grid-template-columns: 1fr;
+  margin: 26px 0 8px;
+}
+.crosslink {
+  margin: 26px 0 8px; padding: 18px 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.crosslink-grid .crosslink { margin: 0; }
+.crosslink .cl-text { flex: 1 1 260px; }
+.crosslink .cl-tag { margin: 0 0 4px; font-size: 12px; font-weight: 800; color: var(--primary); letter-spacing: .01em; }
+.crosslink h2 { margin: 0 0 4px; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; }
+.crosslink p { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.55; }
+.crosslink .btn { width: auto; flex: none; padding: 12px 18px; }
+@media (max-width: 560px) { .crosslink .btn { width: 100%; } }
+.crosslink-grid.cols-3 { grid-template-columns: 1fr; }
+.crosslink-grid.cols-3 .crosslink { flex-direction: column; align-items: stretch; }
+.crosslink-grid.cols-3 .crosslink .btn { width: 100%; }
+@media (min-width: 720px) {
+  .crosslink-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 980px) {
+  .crosslink-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+}
 
 /* ---------- Guide ---------- */
 .guide { margin: 40px 0 10px; }

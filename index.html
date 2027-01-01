@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://ss08089787-netizen.github.io/vat-check-2027/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=20261231d">
+<link rel="stylesheet" href="styles.css?v=20270101a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -203,6 +203,14 @@
           <p class="result-amount" id="payable">—</p>
           <p class="result-sub" id="resultSub">연 매출(공급대가)을 입력하면 바로 계산돼요.</p>
 
+          <div class="result-cta" id="resultCta" hidden>
+            <p class="result-cta-label"><span class="rc-badge">유료</span> 이 결과를 신고용 엑셀로 정리하려면</p>
+            <div class="result-cta-links">
+              <a class="btn btn-outline rc-btn" data-cta="1019958" data-cta-place="result" href="https://kmong.com/gig/1019958" target="_blank" rel="noopener">부가세 장부 엑셀 · 11,000원 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-outline rc-btn" data-cta="992409" data-cta-place="result" href="https://kmong.com/gig/992409" target="_blank" rel="noopener">정산 대조 엑셀 · 10,000원~ <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
           <div class="meter" id="meter" hidden aria-hidden="true">
             <div class="meter-track"><span class="meter-knob" id="meterKnob"></span></div>
             <div class="meter-labels">
@@ -357,7 +365,7 @@
             <li>매출·매입·카드발행 금액을 넣으면 부가세 자동 계산</li>
             <li>정산 미수금까지 한 파일에서 확인</li>
           </ul>
-          <a class="btn btn-outline" href="https://kmong.com/gig/1019958" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" data-cta="1019958" data-cta-place="footer" href="https://kmong.com/gig/1019958" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
         </article>
         <article class="cta-card">
           <p class="cta-tag">크몽 대조 서비스 · 10,000원부터</p>
@@ -367,11 +375,39 @@
             <li>정산금과 매출이 왜 다른지 항목별로 확인</li>
             <li>입문 10,000원 — 앞 10줄 샘플 대조 체험</li>
           </ul>
-          <a class="btn btn-outline" href="https://kmong.com/gig/992409" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" data-cta="992409" data-cta-place="footer" href="https://kmong.com/gig/992409" target="_blank" rel="noopener">크몽에서 보기 <span aria-hidden="true">→</span></a>
         </article>
       </div>
       <p class="cta-note">위 상품은 이 계산기를 운영하는 셀러가 크몽에 판매 중인 유료 상품이에요. 계산기 이용과 무관하게 자유롭게 결정하세요.</p>
     </section>
+
+    <!-- ============ 자매 계산기 상호 링크 ============ -->
+    <div class="crosslink-grid cols-3" aria-label="자매 계산기">
+      <section class="crosslink" aria-labelledby="crossSalaryTitle">
+        <div class="cl-text">
+          <p class="cl-tag">무인 수익창고 2호 · 자매 계산기</p>
+          <h2 id="crossSalaryTitle">월급·퇴직금이 궁금하다면?</h2>
+          <p>2027년 4대보험 요율(국민연금 10%)과 최저임금 10,700원을 반영한 실수령액·퇴직금을 10초에 계산해요.</p>
+        </div>
+        <a class="btn btn-outline" href="https://ss08089787-netizen.github.io/salary-check-2027/">2027 연봉·퇴직금 10초 계산기 <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="crosslink" aria-labelledby="crossTaxTitle">
+        <div class="cl-text">
+          <p class="cl-tag">무인 수익창고 3호 · 자매 계산기</p>
+          <h2 id="crossTaxTitle">프리랜서·알바 3.3% 환급이 궁금하다면?</h2>
+          <p>연 수입만 넣으면 단순경비율·기납부 3.3%를 비교해 2027년 5월 신고 때 받을 예상 환급액을 10초에 계산해요.</p>
+        </div>
+        <a class="btn btn-outline" href="https://ss08089787-netizen.github.io/freelance-tax-check-2027/">3.3% 환급 10초 계산기 <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="crosslink" aria-labelledby="crossUnempTitle">
+        <div class="cl-text">
+          <p class="cl-tag">무인 수익창고 4호 · 자매 계산기</p>
+          <h2 id="crossUnempTitle">실업급여가 궁금하다면?</h2>
+          <p>나이·고용보험 가입기간·퇴직 전 월평균 급여만 넣으면 2027년 1일 구직급여(68,480~70,568원)·소정급여일수·총 예상 수령액을 10초에 계산해요.</p>
+        </div>
+        <a class="btn btn-outline" href="https://ss08089787-netizen.github.io/unemployment-check-2027/">2027 실업급여 10초 계산기 <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
 
     <!-- ============ 기준 & FAQ ============ -->
     <section class="guide" aria-labelledby="guideTitle">
@@ -459,6 +495,6 @@
 
 <noscript><div class="noscript">이 계산기를 쓰려면 브라우저에서 JavaScript를 허용해 주세요. 모든 계산은 기기 안에서만 이뤄집니다.</div></noscript>
 
-<script src="app.js?v=20261231c" defer></script>
+<script src="app.js?v=20270101a" defer></script>
 </body>
 </html>
